@@ -1,0 +1,28 @@
+{
+  // Worker name: becomes https://<name>.<your-subdomain>.workers.dev
+  "name": "p1-poller",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "durable_objects": {
+    "bindings": [{ "name": "P1_POLLER", "class_name": "P1Poller" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["P1Poller"] }],
+  // Public values only. Secrets are NEVER stored in this file.
+  "vars": {
+    // Your proxied hostname and the external port of your port forward
+    "P1_URL": "https://p1.example.com:8443/api/measurement",
+    // Firebase console > Project settings > General > your web app
+    "FIREBASE_CONFIG": {
+      "apiKey": "REPLACE",
+      "projectId": "REPLACE",
+      "messagingSenderId": "REPLACE",
+      "appId": "REPLACE"
+    },
+    // Optional: Android app to open from a notification, e.g. "com.example.meter" and "mymeter"
+    "ANDROID_APP_PACKAGE": "",
+    "ANDROID_APP_SCHEME": "",
+    // Firebase console > Cloud Messaging > Web Push certificates (public key)
+    "VAPID_PUBLIC_KEY": "REPLACE"
+  }
+}
